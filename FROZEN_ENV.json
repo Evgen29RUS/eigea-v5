@@ -1,0 +1,84 @@
+{
+  "env_version": "4.2",
+  "frozen_date": "2026-09-14",
+  "status": "validated in-sample and out-of-sample",
+  "params": {
+    "A": 0.20,
+    "B": [
+      [-0.025,  -0.010,   0.000,   0.015,   0.005],
+      [-0.0075, -0.0225,  0.010,   0.000,   0.0125],
+      [ 0.000,  -0.0125, -0.020,   0.010,   0.005],
+      [-0.010,   0.000,  -0.0125,  0.0075, -0.0175]
+    ],
+    "C": 0.40,
+    "D": [0.20, 0.20, 0.20, 0.20],
+    "M": [
+      [1, 0, 1, 0, 0],
+      [0, 1, 0, 1, 0],
+      [1, 1, 0, 0, 0],
+      [0, 0, 1, 1, 0]
+    ],
+    "theta_env": 0.50,
+    "theta_rl": 0.25,
+    "alpha": 8.0,
+    "sigma_x": 0.035,
+    "rho_q": 0.98,
+    "offset_q": 0.01,
+    "sigma_q": 0.020,
+    "sigma_obs": 0.200,
+    "grid": 8,
+    "T_horizon": 100,
+    "hist_K": 8,
+    "pred_dim": 4,
+    "obs_dim_rl": 10,
+    "policy_obs_dim": 14
+  },
+  "criteria": {
+    "E1": {
+      "range": [0.25, 0.75],
+      "metric": "U = MSE(history) / Var(target)"
+    },
+    "E2": {
+      "tolerance": 0.10,
+      "metric": "|Gi - Gj| / (0.5 * (Gi + Gj))",
+      "pairs": ["(s,w)", "(s,v)", "(w,v)"]
+    },
+    "E3": {
+      "E_s_gt": 0.0,
+      "E_w_gt": 0.0,
+      "E_v_lt": 0.05,
+      "match_tol": 0.30
+    },
+    "E4": {
+      "corridor": [0.25, 0.90],
+      "hist_ratio_le": 0.75,
+      "componentwise": true
+    }
+  },
+  "validation": {
+    "in_sample": {
+      "seeds": [1, 2, 3, 4, 5],
+      "data_seed": 12345,
+      "fold_base": 1000,
+      "result": "PASSED"
+    },
+    "oos": {
+      "seeds": [6, 7, 8, 9, 10],
+      "data_seed": 999,
+      "fold_base": 5000,
+      "result": "PASSED"
+    }
+  },
+  "artifacts": {
+    "in_sample_result": "env_validation_result_v4_2.json",
+    "oos_result": "env_validation_result_v4_3_oos_result.json",
+    "validation_code": "env_validation_v4_2.py",
+    "oos_code": "env_validation_v4_3_oos.py"
+  },
+  "known_issues": [
+    "Prediction predictor uses only q-proxy (4 dim) — position excluded",
+    "RL uses theta_rl=0.25 (changed from theta_env=0.50 for RL feasibility)",
+    "Var(q) population ≈ 0.0101 (not 0.0202)",
+    "Agent G in v5.3 is incomplete (learns as B)"
+  ]
+}

@@ -1,0 +1,35 @@
+EIGEA / v5.3
+Дата: 2026-09-14
+
+СОСТОЯНИЕ: 2 валидированных артефакта, 1 протокол подписан,
+основной эксперимент не запущен.
+
+ЧТО РАБОТАЕТ
+1. Среда v4.2 — все E1-E4 PASS на seeds 1-5.
+2. Среда v4.3 OOS — тот же PASS на seeds 6-10.
+3. PPO baseline A — succ 74%, ret +0.25.
+4. Coupling §3 — все 8 строк выводятся из P1'' + P2.
+
+ГЛАВНАЯ ФОРМУЛИРОВКА
+"Вопрос о вынужденности не имеет ответа из позиции
+создателя, потому что создатель не может не знать
+условий создаваемого."
+
+АРХИВ ФАЙЛОВ
+env_validation_v4_2.py            — frozen env
+env_validation_v4_2_result.json   — in-sample PASS
+env_validation_v4_3_oos.py        — OOS env
+env_validation_v4_3_oos_result.json — OOS PASS
+ppo_sanity_A_v2.py                — RL baseline
+ppo_sanity_A_v2_result.json       — RL result
+experiment_v5_3.py                — main experiment
+
+ОТКРЫТО
+- Agent G (permuted history) реализован неполно.
+- Полный прогон v5.3 не запущен.
+- Два файла в C:\letopis неизвестны:
+  env_validation_v4_3.py, s5_agents.py.
+
+СЛЕДУЮЩИЙ ШАГ
+Перезапустить experiment_v5_3.py --quick.
+Убедиться, что патч ActorCritic сработал.

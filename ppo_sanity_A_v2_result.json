@@ -1,0 +1,10 @@
+{
+  "THETA": 0.25,
+  "n_episodes": 4917,
+  "first_100_return": -0.7555000000000007,
+  "first_100_length": 91.71,
+  "first_100_success": 0.16,
+  "last_100_return": 0.25499999999999967,
+  "last_100_length": 49.24,
+  "last_100_success": 0.74
+}
